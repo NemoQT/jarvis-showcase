@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-labeledby="env-title env-desc">
+  <title id="env-title">JARVIS environments and safety gates, as of 2 December 2026</title>
+  <desc id="env-desc">Five environments from left to right, each needing more evidence and more checks. Backtest and research: running; historical data only; 56,309 hypotheses tested since 20 November 2026; none qualified. Forward shadow: running; simulated fills at live quotes; no broker orders. Experimental sandbox paper: active since 26 November 2026; broker sandbox with test funds; unvalidated strategies with tighter limits; results are not used as evidence; entry needs the owner's switch, PIN and an explicit unvalidated acknowledgment plus the broker round-trip, cancel-path and hash-pinned code checks. Validated sandbox paper: never enabled; needs all nine readiness requirements; three enable attempts were refused by the gates. Real money: does not exist; there is no code path, and non-sandbox hosts are refused before any request is sent. Controls that are always on: default-to-stopped restarts, persistent emergency lock and kill file, tighten-only risk settings, daily and weekly loss breakers, one-time approval codes for broker tests, and signed short-lived remote commands.</desc>
+  <defs>
+    <marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#5B636B"/>
+    </marker>
+    <style>
+      text { font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; }
+      .t { font-size: 20px; font-weight: 650; fill: #14171A; }
+      .sub { font-size: 13px; fill: #5B636B; }
+      .col { font-size: 12px; font-weight: 650; fill: #0B7A6A; letter-spacing: 0.06em; }
+      .h { font-size: 14px; font-weight: 650; fill: #14171A; }
+      .b { font-size: 12px; fill: #5B636B; }
+      .bd { font-size: 12px; fill: #14171A; }
+      .card { fill: #FFFFFF; stroke: #C9CEC8; stroke-width: 1; }
+      .none { fill: #FFFFFF; stroke: #5B636B; stroke-width: 1.25; stroke-dasharray: 5 4; }
+      .gate { fill: #F3F4F2; stroke: #E3E5E2; stroke-width: 1; }
+      .band { fill: #E3F2EF; stroke: #0B7A6A; stroke-width: 1; }
+      .chip-ok { fill: #FFFFFF; stroke: #1E7A3C; stroke-width: 1.25; }
+      .chip-warn { fill: #FBF1E1; stroke: #9A5B00; stroke-width: 1.25; }
+      .chip-muted { fill: #F3F4F2; stroke: #5B636B; stroke-width: 1; }
+      .ct { font-size: 11px; font-weight: 650; letter-spacing: 0.04em; }
+      .ok { fill: #1E7A3C; }
+      .wn { fill: #9A5B00; }
+      .mu { fill: #5B636B; }
+      .arrow { fill: none; stroke: #5B636B; stroke-width: 1.5; marker-end: url(#ah2); }
+    </style>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="959" height="559" rx="12" fill="#FFFFFF" stroke="#E3E5E2"/>
+  <text class="t" x="32" y="44">Environments and safety gates</text>
+  <text class="sub" x="32" y="66">Status as of 2 December 2026. Moving right needs more evidence and more checks. There is no step to real money.</text>
+
+  <line class="arrow" x1="32" y1="90" x2="738" y2="90"/>
+  <text class="b" x="760" y="94">no path beyond here</text>
+
+  <!-- Card 1 -->
+  <rect class="card" x="32" y="104" width="168" height="184" rx="10"/>
+  <text class="h" x="44" y="130">Backtest and</text>
+  <text class="h" x="44" y="148">research</text>
+  <rect class="chip-ok" x="44" y="160" width="76" height="22" rx="11"/>
+  <text class="ct ok" x="56" y="175">RUNNING</text>
+  <text class="b" x="44" y="206">Historical data only.</text>
+  <text class="b" x="44" y="222">56,309 hypotheses</text>
+  <text class="b" x="44" y="238">tested since</text>
+  <text class="b" x="44" y="254">20 Nov 2026.</text>
+  <text class="bd" x="44" y="270">None qualified.</text>
+
+  <!-- Card 2 -->
+  <rect class="card" x="214" y="104" width="168" height="184" rx="10"/>
+  <text class="h" x="226" y="130">Forward</text>
+  <text class="h" x="226" y="148">shadow</text>
+  <rect class="chip-ok" x="226" y="160" width="76" height="22" rx="11"/>
+  <text class="ct ok" x="238" y="175">RUNNING</text>
+  <text class="b" x="226" y="206">Simulated fills at</text>
+  <text class="b" x="226" y="222">live quotes, modeled</text>
+  <text class="b" x="226" y="238">slippage and fees.</text>
+  <text class="bd" x="226" y="254">No broker orders.</text>
+
+  <!-- Card 3 -->
+  <rect class="card" x="396" y="104" width="168" height="184" rx="10"/>
+  <text class="h" x="408" y="130">Sandbox paper,</text>
+  <text class="h" x="408" y="148">experimental</text>
+  <rect class="chip-warn" x="408" y="160" width="144" height="22" rx="11"/>
+  <text class="ct wn" x="420" y="175">ACTIVE SINCE 26 NOV</text>
+  <text class="b" x="408" y="206">Broker sandbox, test</text>
+  <text class="b" x="408" y="222">funds. Unvalidated</text>
+  <text class="b" x="408" y="238">strategies, tighter</text>
+  <text class="b" x="408" y="254">limits.</text>
+  <text class="bd" x="408" y="270">Not used as evidence.</text>
+
+  <!-- Card 4 -->
+  <rect class="card" x="578" y="104" width="168" height="184" rx="10"/>
+  <text class="h" x="590" y="130">Sandbox paper,</text>
+  <text class="h" x="590" y="148">validated</text>
+  <rect class="chip-muted" x="590" y="160" width="112" height="22" rx="11"/>
+  <text class="ct mu" x="602" y="175">NEVER ENABLED</text>
+  <text class="b" x="590" y="206">No strategy has</text>
+  <text class="b" x="590" y="222">qualified. Three</text>
+  <text class="b" x="590" y="238">enable attempts were</text>
+  <text class="b" x="590" y="254">refused by the gates.</text>
+
+  <!-- Card 5 -->
+  <rect class="none" x="760" y="104" width="168" height="184" rx="10"/>
+  <text class="h" x="772" y="130">Real money</text>
+  <rect class="chip-muted" x="772" y="160" width="118" height="22" rx="11"/>
+  <text class="ct mu" x="784" y="175">DOES NOT EXIST</text>
+  <text class="b" x="772" y="206">No code path. Non-</text>
+  <text class="b" x="772" y="222">sandbox hosts are</text>
+  <text class="b" x="772" y="238">refused before any</text>
+  <text class="b" x="772" y="254">request is sent.</text>
+
+  <!-- Gates -->
+  <text class="col" x="32" y="316">TO ENTER</text>
+
+  <rect class="gate" x="32" y="326" width="168" height="112" rx="10"/>
+  <text class="b" x="44" y="350">Nothing: historical</text>
+  <text class="b" x="44" y="366">data only. To advance,</text>
+  <text class="b" x="44" y="382">an idea needs FDR</text>
+  <text class="b" x="44" y="398">control and one look at</text>
+  <text class="b" x="44" y="414">an untouched holdout.</text>
+
+  <rect class="gate" x="214" y="326" width="168" height="112" rx="10"/>
+  <text class="b" x="226" y="350">A registry entry in</text>
+  <text class="b" x="226" y="366">shadow testing.</text>
+  <text class="b" x="226" y="382">Results stay in their</text>
+  <text class="b" x="226" y="398">own ledger.</text>
+
+  <rect class="gate" x="396" y="326" width="168" height="112" rx="10"/>
+  <text class="b" x="408" y="350">Owner switch with PIN</text>
+  <text class="b" x="408" y="366">and an explicit</text>
+  <text class="b" x="408" y="382">UNVALIDATED ack, plus</text>
+  <text class="b" x="408" y="398">round-trip, cancel and</text>
+  <text class="b" x="408" y="414">hash-pinned code</text>
+  <text class="b" x="408" y="430">checks.</text>
+
+  <rect class="gate" x="578" y="326" width="168" height="112" rx="10"/>
+  <text class="b" x="590" y="350">All nine checks:</text>
+  <text class="b" x="590" y="366">infrastructure,</text>
+  <text class="b" x="590" y="382">historical and forward</text>
+  <text class="b" x="590" y="398">evidence, operator</text>
+  <text class="b" x="590" y="414">switch, no lock, all</text>
+  <text class="b" x="590" y="430">orders reconciled.</text>
+
+  <rect class="gate" x="760" y="326" width="168" height="112" rx="10"/>
+  <text class="b" x="772" y="350">Impossible in code:</text>
+  <text class="b" x="772" y="366">the host guard and</text>
+  <text class="b" x="772" y="382">environment checks</text>
+  <text class="b" x="772" y="398">refuse non-sandbox</text>
+  <text class="b" x="772" y="414">endpoints.</text>
+
+  <!-- Always-on band -->
+  <rect class="band" x="32" y="456" width="896" height="80" rx="10"/>
+  <text class="col" x="48" y="478">ALWAYS ON, IN EVERY ENVIRONMENT</text>
+  <text class="bd" x="48" y="500">Default-to-stopped restarts; persistent emergency lock and kill file; tighten-only risk settings;</text>
+  <text class="bd" x="48" y="518">daily and weekly loss breakers; one-time approval codes for broker tests; signed, short-lived remote commands.</text>
+</svg>

@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img" aria-labeledby="arch-title arch-desc">
+  <title id="arch-title">JARVIS system architecture, as of 2 December 2026</title>
+  <desc id="arch-desc">Three columns plus a control band. Data: public historical data flows into a data cache with quality checks, which feeds the research worker; broker sandbox quotes pass a client-side rate gate and feed the forward shadow ledger. Research and evidence: the research worker tests hypotheses with Benjamini-Hochberg false-discovery-rate control, then a confirmatory protocol, then a strategy registry whose status is derived from evidence; the shadow ledger also reports into the registry. Execution, sandbox only: the registry feeds a nine-requirement readiness gate, then an order manager that records intents first and reconciles unknown orders, then a host guard that refuses non-sandbox hosts, then the broker sandbox with test funds. No real-money code path exists. A control band across all columns holds the supervisor, the default-to-stopped control state, the emergency stop with a persistent lock and kill file, local dashboards and signed outbound remote commands.</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#5B636B"/>
+    </marker>
+    <style>
+      text { font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; }
+      .t { font-size: 20px; font-weight: 650; fill: #14171A; }
+      .sub { font-size: 13px; fill: #5B636B; }
+      .col { font-size: 12px; font-weight: 650; fill: #0B7A6A; letter-spacing: 0.06em; }
+      .h { font-size: 14px; font-weight: 650; fill: #14171A; }
+      .b { font-size: 12px; fill: #5B636B; }
+      .box { fill: #F3F4F2; stroke: #C9CEC8; stroke-width: 1; }
+      .safe { fill: #E3F2EF; stroke: #0B7A6A; stroke-width: 1.25; }
+      .warn { fill: #FBF1E1; stroke: #9A5B00; stroke-width: 1.25; }
+      .band { fill: #FBFBFA; stroke: #E3E5E2; stroke-width: 1; }
+      .small { fill: #FFFFFF; stroke: #C9CEC8; stroke-width: 1; }
+      .arrow { fill: none; stroke: #5B636B; stroke-width: 1.5; marker-end: url(#ah); }
+    </style>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="959" height="639" rx="12" fill="#FFFFFF" stroke="#E3E5E2"/>
+  <text class="t" x="32" y="44">JARVIS: system architecture</text>
+  <text class="sub" x="32" y="68">Owner-side components as of 2 December 2026. Paper-only: the only broker endpoint is a sandbox with test funds.</text>
+
+  <text class="col" x="32" y="104">1  DATA</text>
+  <text class="col" x="344" y="104">2  RESEARCH AND EVIDENCE</text>
+  <text class="col" x="656" y="104">3  EXECUTION, SANDBOX ONLY</text>
+
+  <!-- Column 1: data -->
+  <rect class="box" x="32" y="120" width="256" height="72" rx="10"/>
+  <text class="h" x="48" y="144">Public historical data</text>
+  <text class="b" x="48" y="164">Daily and one-minute equity bars,</text>
+  <text class="b" x="48" y="180">macro series, daily crypto prices</text>
+
+  <rect class="box" x="32" y="208" width="256" height="72" rx="10"/>
+  <text class="h" x="48" y="232">Data cache and quality checks</text>
+  <text class="b" x="48" y="252">Every research bar passes one</text>
+  <text class="b" x="48" y="268">cache and its quality checks</text>
+
+  <rect class="box" x="32" y="312" width="256" height="72" rx="10"/>
+  <text class="h" x="48" y="336">Broker sandbox quotes</text>
+  <text class="b" x="48" y="356">Behind a client-side rate gate</text>
+  <text class="b" x="48" y="372">with a shared request budget</text>
+
+  <!-- Column 2: research and evidence -->
+  <rect class="box" x="344" y="120" width="272" height="88" rx="10"/>
+  <text class="h" x="360" y="144">Research worker</text>
+  <text class="b" x="360" y="164">Generates hypotheses, tests them on a</text>
+  <text class="b" x="360" y="180">development window, applies Benjamini-</text>
+  <text class="b" x="360" y="196">Hochberg FDR control across every test</text>
+
+  <rect class="box" x="344" y="224" width="272" height="72" rx="10"/>
+  <text class="h" x="360" y="248">Confirmatory protocol</text>
+  <text class="b" x="360" y="268">Pre-registered, one look at an</text>
+  <text class="b" x="360" y="284">untouched holdout, robustness checks</text>
+
+  <rect class="box" x="344" y="312" width="272" height="72" rx="10"/>
+  <text class="h" x="360" y="336">Strategy registry</text>
+  <text class="b" x="360" y="356">Status derived from evidence;</text>
+  <text class="b" x="360" y="372">append-only history</text>
+
+  <rect class="box" x="344" y="400" width="272" height="72" rx="10"/>
+  <text class="h" x="360" y="424">Forward shadow ledger</text>
+  <text class="b" x="360" y="444">Simulated fills at live quotes;</text>
+  <text class="b" x="360" y="460">no broker orders</text>
+
+  <!-- Column 3: execution -->
+  <rect class="safe" x="656" y="120" width="272" height="72" rx="10"/>
+  <text class="h" x="672" y="144">Readiness gate</text>
+  <text class="b" x="672" y="164">Nine requirements; the validated</text>
+  <text class="b" x="672" y="180">track has never been enabled</text>
+
+  <rect class="safe" x="656" y="208" width="272" height="72" rx="10"/>
+  <text class="h" x="672" y="232">Order manager</text>
+  <text class="b" x="672" y="252">Intent recorded first; unknown</text>
+  <text class="b" x="672" y="268">orders reconciled, never resent</text>
+
+  <rect class="safe" x="656" y="296" width="272" height="72" rx="10"/>
+  <text class="h" x="672" y="320">Host guard</text>
+  <text class="b" x="672" y="340">Non-sandbox hosts refused before</text>
+  <text class="b" x="672" y="356">a request leaves the process</text>
+
+  <rect class="warn" x="656" y="384" width="272" height="72" rx="10"/>
+  <text class="h" x="672" y="408">Broker sandbox (test funds)</text>
+  <text class="b" x="672" y="428">Real-money trading: no code</text>
+  <text class="b" x="672" y="444">path exists</text>
+
+  <!-- Arrows -->
+  <line class="arrow" x1="160" y1="192" x2="160" y2="206"/>
+  <path class="arrow" d="M288 244 H316 V164 H342"/>
+  <path class="arrow" d="M288 348 H316 V436 H342"/>
+  <line class="arrow" x1="480" y1="208" x2="480" y2="222"/>
+  <line class="arrow" x1="480" y1="296" x2="480" y2="310"/>
+  <line class="arrow" x1="480" y1="400" x2="480" y2="386"/>
+  <path class="arrow" d="M616 348 H636 V156 H654"/>
+  <line class="arrow" x1="792" y1="192" x2="792" y2="206"/>
+  <line class="arrow" x1="792" y1="280" x2="792" y2="294"/>
+  <line class="arrow" x1="792" y1="368" x2="792" y2="382"/>
+
+  <!-- Control band -->
+  <rect class="band" x="32" y="496" width="896" height="108" rx="10"/>
+  <text class="col" x="48" y="518">4  CONTROL AND OVERSIGHT, ACROSS ALL COLUMNS</text>
+
+  <rect class="small" x="48" y="530" width="164" height="64" rx="8"/>
+  <text class="h" x="60" y="550">Supervisor</text>
+  <text class="b" x="60" y="568">Watchdogs, crash-loop</text>
+  <text class="b" x="60" y="584">guard, restarts</text>
+
+  <rect class="small" x="222" y="530" width="164" height="64" rx="8"/>
+  <text class="h" x="234" y="550">Control state</text>
+  <text class="b" x="234" y="568">No record means</text>
+  <text class="b" x="234" y="584">STOPPED; lock wins</text>
+
+  <rect class="small" x="396" y="530" width="164" height="64" rx="8"/>
+  <text class="h" x="408" y="550">Emergency stop</text>
+  <text class="b" x="408" y="568">No PIN needed; lock</text>
+  <text class="b" x="408" y="584">persists; kill file</text>
+
+  <rect class="small" x="570" y="530" width="164" height="64" rx="8"/>
+  <text class="h" x="582" y="550">Local dashboards</text>
+  <text class="b" x="582" y="568">Loopback only; PIN</text>
+  <text class="b" x="582" y="584">for operator actions</text>
+
+  <rect class="small" x="744" y="530" width="168" height="64" rx="8"/>
+  <text class="h" x="756" y="550">Remote commands</text>
+  <text class="b" x="756" y="568">Outbound, signed,</text>
+  <text class="b" x="756" y="584">short-lived; start/stop</text>
+
+  <text class="b" x="32" y="626">Simplified. No language model is in any trading or decision path. Webull's open-source skill and SDK are used by one broker adapter only.</text>
+</svg>
